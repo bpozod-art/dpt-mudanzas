@@ -1,0 +1,11 @@
+PWA para empresa de mudanzas Dante Pozo Torre
+- Dirección: El Prat de Llobregat, Barcelona
+- Cobertura: Nacional e Internacional
+- Datos bloqueados: teléfonos, dirección empresa
+- Datos editables: cliente, origen, destino, fecha, precio
+
+Estructura PWA:
+- index.html (app principal con todo inline)
+- manifest.json
+- service-worker.js
+- icon-192.png (generado via canvas)

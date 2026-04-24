@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#1A3A5C"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Dante Mudanzas"/>
+<meta name="description" content="Presupuestos de mudanza · Dante Pozo Torre · Barcelona"/>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="icon-192.png"/>
+<title>Dante Pozo Torre · Mudanzas</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --azul:    #1A3A5C;
+  --azul2:   #2563A8;
+  --dorado:  #C8962A;
+  --dorado2: #E8B84B;
+  --gris:    #F0F4FA;
+  --blanco:  #FFFFFF;
+  --texto:   #1C2533;
+  --suave:   #6B7A90;
+  --verde:   #1B8A5A;
+  --rojo:    #C0392B;
+  --radio:   14px;
+  --sombra:  0 4px 24px rgba(26,58,92,0.13);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; font-family: 'Barlow', sans-serif; background: #E8EEF6; color: var(--texto); }
+
+/* ── HEADER ─────────────────────────────────────────────────────────────────── */
+.app-header {
+  background: var(--azul);
+  padding: 16px 20px 0;
+  padding-top: calc(16px + env(safe-area-inset-top));
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+}
+.header-top { display: flex; align-items: center; gap: 12px; padding-bottom: 0; }
+.logo-box {
+  width: 44px; height: 44px; background: var(--dorado);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 22px; color: var(--azul);
+  flex-shrink: 0; letter-spacing: -1px;
+}
+.header-titles { flex: 1; }
+.header-titles h1 {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 18px;
+  color: var(--blanco); letter-spacing: 0.3px; line-height: 1.1;
+}
+.header-titles p { font-size: 11px; color: rgba(255,255,255,0.65); font-weight: 400; margin-top: 2px; }
+.btn-nuevo {
+  background: var(--dorado); color: var(--azul); border: none;
+  padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 13px;
+  cursor: pointer; white-space: nowrap; font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.5px; transition: background .2s;
+}
+.btn-nuevo:active { background: var(--dorado2); }
+
+/* ── TABS ──────────────────────────────────────────────────────────────────── */
+.tabs {
+  display: flex; gap: 0; margin-top: 14px;
+  border-bottom: 2px solid rgba(255,255,255,0.1);
+}
+.tab {
+  flex: 1; padding: 10px 4px; text-align: center; cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 13px;
+  color: rgba(255,255,255,0.55); border-bottom: 2px solid transparent;
+  margin-bottom: -2px; transition: all .2s; letter-spacing: 0.5px;
+}
+.tab.active { color: var(--dorado); border-bottom-color: var(--dorado); }
+
+/* ── MAIN CONTENT ──────────────────────────────────────────────────────────── */
+main { padding: 16px; padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+
+/* ── TARJETA ───────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--blanco); border-radius: var(--radio);
+  box-shadow: var(--sombra); margin-bottom: 14px; overflow: hidden;
+}
+.card-header {
+  background: var(--azul); padding: 12px 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.card-header .icon { font-size: 18px; }
+.card-header h2 {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 15px; color: var(--blanco); letter-spacing: 0.5px;
+}
+.card-header .badge {
+  margin-left: auto; background: rgba(255,255,255,0.15);
+  padding: 2px 8px; border-radius: 20px; font-size: 10px;
+  color: rgba(255,255,255,0.7); font-weight: 600; letter-spacing: 0.5px;
+}
+.card-body { padding: 0; }
+
+/* ── CAMPO BLOQUEADO ───────────────────────────────────────────────────────── */
+.field { padding: 12px 16px; border-bottom: 1px solid #EEF2F8; }
+.field:last-child { border-bottom: none; }
+.field-label {
+  font-size: 10px; font-weight: 600; color: var(--suave);
+  text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px;
+}
+.field-value {
+  font-size: 14px; color: var(--texto); font-weight: 500; line-height: 1.3;
+}
+.field-locked { background: #F7F9FC; }
+.field-locked .field-value { color: var(--suave); }
+.lock-icon { font-size: 11px; margin-left: 5px; opacity: 0.5; }
+
+/* ── INPUTS ────────────────────────────────────────────────────────────────── */
+.field-input { background: #FFFDE7; }
+.field-input .field-label { color: var(--azul2); }
+input[type="text"], input[type="tel"], input[type="date"], input[type="number"],
+select, textarea {
+  width: 100%; border: none; background: transparent; outline: none;
+  font-family: 'Barlow', sans-serif; font-size: 15px; color: var(--texto);
+  font-weight: 500; padding: 0; line-height: 1.4; resize: none;
+  -webkit-appearance: none; appearance: none;
+}
+textarea { min-height: 60px; }
+select { cursor: pointer; }
+.field-input:focus-within {
+  background: #FFF8DC; outline: 2px solid var(--dorado); outline-offset: -2px;
+  border-radius: 0;
+}
+
+/* ── PRECIO ────────────────────────────────────────────────────────────────── */
+.precio-card {
+  background: var(--azul); border-radius: var(--radio);
+  padding: 20px; margin-bottom: 14px; box-shadow: var(--sombra);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.precio-label {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 14px; color: rgba(255,255,255,0.7); letter-spacing: 0.5px;
+}
+.precio-total {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+  font-size: 38px; color: var(--dorado2); letter-spacing: -1px; line-height: 1;
+}
+.precio-euro { font-size: 22px; }
+.precio-input-wrap { text-align: right; }
+.precio-input-wrap input {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+  font-size: 38px; color: var(--dorado2); text-align: right; width: 180px;
+  background: transparent; border: none; outline: none;
+  border-bottom: 2px dashed rgba(200,150,42,0.5);
+}
+
+/* ── BOTONES ACCIÓN ────────────────────────────────────────────────────────── */
+.acciones { display: flex; gap: 10px; margin-bottom: 14px; }
+.btn-accion {
+  flex: 1; padding: 14px 10px; border: none; border-radius: var(--radio);
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px;
+  letter-spacing: 0.5px; cursor: pointer; transition: all .2s;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.btn-accion .btn-ico { font-size: 22px; }
+.btn-guardar  { background: var(--azul);   color: var(--blanco); }
+.btn-pdf      { background: var(--verde);  color: var(--blanco); }
+.btn-compartir { background: var(--dorado); color: var(--azul); }
+.btn-accion:active { opacity: 0.8; transform: scale(0.97); }
+
+/* ── LISTA PRESUPUESTOS ────────────────────────────────────────────────────── */
+.pres-item {
+  background: var(--blanco); border-radius: var(--radio);
+  box-shadow: var(--sombra); margin-bottom: 12px;
+  padding: 14px 16px; display: flex; align-items: center; gap: 12px;
+  cursor: pointer; transition: all .15s;
+}
+.pres-item:active { transform: scale(0.98); }
+.pres-avatar {
+  width: 46px; height: 46px; border-radius: 12px; background: var(--azul);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+  font-size: 18px; color: var(--dorado); flex-shrink: 0;
+}
+.pres-info { flex: 1; min-width: 0; }
+.pres-nombre { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pres-ruta { font-size: 12px; color: var(--suave); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pres-fecha { font-size: 11px; color: var(--suave); margin-top: 3px; }
+.pres-precio {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+  font-size: 20px; color: var(--azul); white-space: nowrap;
+}
+.pres-estado {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--verde); flex-shrink: 0;
+}
+.empty-state {
+  text-align: center; padding: 60px 20px; color: var(--suave);
+}
+.empty-state .empty-ico { font-size: 52px; margin-bottom: 12px; }
+.empty-state p { font-size: 14px; line-height: 1.5; }
+
+/* ── INFO EMPRESA ──────────────────────────────────────────────────────────── */
+.empresa-hero {
+  background: var(--azul); border-radius: var(--radio); padding: 24px 20px;
+  margin-bottom: 14px; box-shadow: var(--sombra); text-align: center;
+}
+.empresa-hero h2 {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+  font-size: 24px; color: var(--blanco); letter-spacing: 0.5px;
+}
+.empresa-hero p { font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 6px; }
+.empresa-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 14px; }
+.tag {
+  background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85);
+  padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
+}
+.dato-empresa {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--blanco); border-radius: 10px; padding: 12px 16px; margin-bottom: 10px;
+  box-shadow: 0 2px 8px rgba(26,58,92,0.08);
+}
+.dato-empresa .d-ico { font-size: 22px; flex-shrink: 0; }
+.dato-empresa .d-label { font-size: 10px; color: var(--suave); font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; }
+.dato-empresa .d-valor { font-size: 14px; font-weight: 600; color: var(--texto); margin-top: 2px; }
+
+/* ── NAV BOTTOM ────────────────────────────────────────────────────────────── */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--blanco); display: flex;
+  border-top: 1px solid #E0E8F4;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -4px 20px rgba(26,58,92,0.1); z-index: 100;
+}
+.nav-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  padding: 10px 4px 8px; cursor: pointer; transition: all .15s;
+  gap: 3px; border: none; background: transparent;
+}
+.nav-ico { font-size: 22px; transition: transform .2s; }
+.nav-label { font-size: 10px; font-weight: 600; color: var(--suave); letter-spacing: 0.3px; }
+.nav-item.active .nav-ico { transform: scale(1.15); }
+.nav-item.active .nav-label { color: var(--azul); font-weight: 700; }
+
+/* ── VISTA DETALLE PRESUPUESTO ─────────────────────────────────────────────── */
+.view-slide {
+  display: none; position: fixed; inset: 0; background: #E8EEF6;
+  z-index: 200; overflow-y: auto; transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.view-slide.open { display: block; transform: translateX(0); }
+.slide-header {
+  background: var(--azul); padding: 16px 20px;
+  padding-top: calc(16px + env(safe-area-inset-top));
+  display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 10;
+}
+.btn-back {
+  background: rgba(255,255,255,0.15); border: none; color: var(--blanco);
+  width: 36px; height: 36px; border-radius: 10px; font-size: 18px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.slide-header h2 {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 18px; color: var(--blanco); flex: 1;
+}
+.slide-body { padding: 16px; padding-bottom: 32px; }
+
+/* ── TOAST ─────────────────────────────────────────────────────────────────── */
+.toast {
+  position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--texto); color: var(--blanco); padding: 10px 20px;
+  border-radius: 24px; font-size: 13px; font-weight: 500;
+  opacity: 0; transition: all .3s; z-index: 999; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── HEADER PRESUPUESTO IMPRIMIBLE ─────────────────────────────────────────── */
+.print-header {
+  background: var(--azul); color: var(--blanco); padding: 16px;
+  border-radius: var(--radio) var(--radio) 0 0;
+  font-family: 'Barlow Condensed', sans-serif;
+}
+.print-header .ph-empresa { font-size: 20px; font-weight: 800; letter-spacing: 0.5px; }
+.print-header .ph-sub { font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 3px; }
+.print-numero {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.15);
+}
+.print-numero .pn-label { font-size: 10px; color: rgba(255,255,255,0.55); }
+.print-numero .pn-val { font-size: 18px; font-weight: 800; color: var(--dorado2); }
+
+/* ── ANIMACIONES ───────────────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.card, .precio-card, .acciones, .pres-item, .dato-empresa {
+  animation: fadeUp 0.3s ease both;
+}
+</style>
+</head>
+<body>
+
+<!-- ════ APP HEADER ════════════════════════════════════════════════════════ -->
+<header class="app-header">
+  <div class="header-top">
+    <div class="logo-box">DPT</div>
+    <div class="header-titles">
+      <h1>DANTE POZO TORRE</h1>
+      <p>Transportes y Mudanzas · BCN</p>
+    </div>
+    <button class="btn-nuevo" onclick="nuevoPresupuesto()">+ NUEVO</button>
+  </div>
+  <div class="tabs">
+    <div class="tab active" onclick="mostrarTab('presupuesto')">PRESUPUESTO</div>
+    <div class="tab" onclick="mostrarTab('lista')">MIS PRESUPUESTOS</div>
+    <div class="tab" onclick="mostrarTab('empresa')">EMPRESA</div>
+  </div>
+</header>
+
+<!-- ════ MAIN ══════════════════════════════════════════════════════════════ -->
+<main id="main-content">
+
+  <!-- ── TAB: PRESUPUESTO ─────────────────────────────────────────────────── -->
+  <div id="tab-presupuesto">
+
+    <!-- Precio destacado -->
+    <div class="precio-card">
+      <div>
+        <div class="precio-label">COSTE TOTAL DEL SERVICIO</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px;">Precio cerrado · Pago al finalizar</div>
+      </div>
+      <div class="precio-input-wrap">
+        <div style="font-size:11px;color:rgba(200,150,42,0.7);text-align:right;margin-bottom:2px;">€ (editable)</div>
+        <input type="number" id="precio" value="530" min="0" step="10" inputmode="numeric"/>
+      </div>
+    </div>
+
+    <!-- Botones acción -->
+    <div class="acciones">
+      <button class="btn-accion btn-guardar" onclick="guardarPresupuesto()">
+        <span class="btn-ico">💾</span> GUARDAR
+      </button>
+      <button class="btn-accion btn-pdf" onclick="generarPDF()">
+        <span class="btn-ico">📄</span> PDF
+      </button>
+      <button class="btn-accion btn-compartir" onclick="compartir()">
+        <span class="btn-ico">📤</span> COMPARTIR
+      </button>
+    </div>
+
+    <!-- DATOS EMPRESA (BLOQUEADOS) -->
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">🔒</span>
+        <h2>DATOS DE LA EMPRESA</h2>
+        <span class="badge">NO MODIFICABLE</span>
+      </div>
+      <div class="card-body">
+        <div class="field field-locked">
+          <div class="field-label">Empresa <span class="lock-icon">🔒</span></div>
+          <div class="field-value">Dante Pozo Torre</div>
+        </div>
+        <div class="field field-locked">
+          <div class="field-label">Móvil <span class="lock-icon">🔒</span></div>
+          <div class="field-value">603 016 250</div>
+        </div>
+        <div class="field field-locked">
+          <div class="field-label">Fijo <span class="lock-icon">🔒</span></div>
+          <div class="field-value">936 607 624</div>
+        </div>
+        <div class="field field-locked">
+          <div class="field-label">Dirección <span class="lock-icon">🔒</span></div>
+          <div class="field-value">Av. Onze de Setembre 289, Tienda 1<br>El Prat de Llobregat, Barcelona</div>
+        </div>
+        <div class="field field-locked">
+          <div class="field-label">Cobertura <span class="lock-icon">🔒</span></div>
+          <div class="field-value">Barcelona · Nacional · Internacional 🌍</div>
+        </div>
+        <div class="field field-locked">
+          <div class="field-label">Seguro <span class="lock-icon">🔒</span></div>
+          <div class="field-value">Mercancías Occident — incluido</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DATOS CLIENTE -->
+    <div class="card">
+      <div class="card-header" style="background: var(--azul2);">
+        <span class="icon">👤</span>
+        <h2>DATOS DEL CLIENTE</h2>
+        <span class="badge">EDITABLE</span>
+      </div>
+      <div class="card-body">
+        <div class="field field-input">
+          <div class="field-label">Nombre del cliente</div>
+          <input type="text" id="cliente_nombre" value="RAUL" placeholder="Nombre completo"/>
+        </div>
+        <div class="field field-input">
+          <div class="field-label">Teléfono</div>
+          <input type="tel" id="cliente_tel" value="+34 699 594 550" placeholder="+34 600 000 000"/>
+        </div>
+        <div class="field field-input">
+          <div class="field-label">Ciudad</div>
+          <input type="text" id="cliente_ciudad" value="Barcelona" placeholder="Ciudad"/>
+        </div>
+        <div class="field field-input">
+          <div class="field-label">Fecha del servicio</div>
+          <input type="text" id="cliente_fecha" value="Jueves 29 de agosto de 2024 a las 14:00 h" placeholder="Día, fecha y hora"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORIGEN -->
+    <div class="card">
+      <div class="card-header" style="background: #1A5C3A;">
+        <span class="icon">📍</span>
+        <h2>ORIGEN</h2>
+        <span class="badge">EDITABLE</span>
+      </div>
+      <div class="card-body">
+        <div class="field field-input">
+          <div class="field-label">Dirección de recogida</div>
+          <input type="text" id="origen_dir" value="Carrer Joan Guell 32" placeholder="Calle, número, piso"/>
+        </div>
+        <div class="field field-input">
+          <div class="field-label">Ciudad</div>
+          <input type="text" id="origen_ciudad" value="Barcelona" placeholder="Ciudad"/>
+        </div>
+        <div class="field field-input">
+          <div class="field-label">País</div>
+          <select id="origen_pais">
+            <option value="España" selected>🇪🇸 España</option>
+            <option value="Francia">🇫🇷 Francia</option>
+            <option value="Portugal">🇵🇹 Portugal</option>
+            <option value="Alemania">🇩🇪 Alemania</option>
+            <option value="Italia">🇮🇹 Italia</option>
+            <option value="Reino Unido">🇬🇧 Reino Unido</option>
+            <option value="Otro">🌍 Otro</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESTINO -->
+    <div class="card">
+      <div class="card-header" style="background: #5C1A1A;">
+        <span class="icon">🏁</span>
+        <h2>DESTINO</h2>
+        <span class="badge">EDITABLE</span>
+      </div>
+      <div class="card-body">
+        <div class="field field-input">
+          <div class="field-label">Dirección de entrega</div>
+          <input type="text" id="destino_dir" value="Carrer Sant Joan 76" placeholder="Calle, número, piso"/>
+        </div>
+        <div class="field field-input">
+          <div class="field-label">Ciudad</div>
+          <input type="text" id="destino_ciudad" value="L'Ampolla, Tarragona" placeholder="Ciudad"/>
+        </div>
+        <div class="field field-input">
+          <div class="field-label">País</div>
+          <select id="destino_pais">
+            <option value="España" selected>🇪🇸 España</option>
+            <option value="Francia">🇫🇷 Francia</option>
+            <option value="Portugal">🇵🇹 Portugal</option>
+            <option value="Alemania">🇩🇪 Alemania</option>
+            <option value="Italia">🇮🇹 Italia</option>
+            <option value="Reino Unido">🇬🇧 Reino Unido</option>
+            <option value="Otro">🌍 Otro</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICIO -->
+    <div class="card">
+      <div class="card-header" style="background: #5C3A1A;">
+        <span class="icon">🚛</span>
+        <h2>DETALLES DEL SERVICIO</h2>
+        <span class="badge">EDITABLE</span>
+      </div>
+      <div class="card-body">
+        <div class="field field-input">
+          <div class="field-label">Tipo de mudanza</div>
+          <select id="svc_tipo">
+            <option>Mudanza de piso completo</option>
+            <option>Mudanza de oficina</option>
+            <option>Transporte de bultos</option>
+            <option>Mudanza internacional</option>
+            <option>Mudanza parcial</option>
+          </select>
+        </div>
+        <div class="field field-input">
+          <div class="field-label">Camión / Capacidad</div>
+          <select id="svc_camion">
+            <option>Camión 25 m³</option>
+            <option>Furgoneta 12 m³</option>
+            <option>Camión 40 m³</option>
+            <option>Semirremolque</option>
+          </select>
+        </div>
+        <div class="field field-input">
+          <div class="field-label">Personal asignado</div>
+          <select id="svc_personal">
+            <option>1 persona</option>
+            <option>2 personas</option>
+            <option value="3" selected>3 personas (carga y descarga)</option>
+            <option>4 personas</option>
+            <option>5+ personas</option>
+          </select>
+        </div>
+        <div class="field field-input">
+          <div class="field-label">Embalaje</div>
+          <select id="svc_embalaje">
+            <option selected>Básico con mantas y papel film</option>
+            <option>Completo con cajas incluidas</option>
+            <option>Sin embalaje</option>
+            <option>Premium (cajas + protección total)</option>
+          </select>
+        </div>
+        <div class="field field-input">
+          <div class="field-label">Observaciones</div>
+          <textarea id="svc_obs" placeholder="Notas adicionales, acceso difícil, ascensor, piano...">Mudanza según listado acordado con el cliente</textarea>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /tab-presupuesto -->
+
+  <!-- ── TAB: LISTA ──────────────────────────────────────────────────────────── -->
+  <div id="tab-lista" style="display:none;">
+    <div id="lista-container">
+      <div class="empty-state">
+        <div class="empty-ico">📋</div>
+        <p>Aún no hay presupuestos guardados.<br>Crea uno nuevo y pulsa <strong>GUARDAR</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TAB: EMPRESA ────────────────────────────────────────────────────────── -->
+  <div id="tab-empresa" style="display:none;">
+    <div class="empresa-hero">
+      <div class="ph-empresa">DANTE POZO TORRE</div>
+      <div style="color:var(--dorado2);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;margin-top:4px;">TRANSPORTES Y MUDANZAS</div>
+      <div class="ph-sub">Desde Barcelona al mundo · Desde 2020</div>
+      <div class="empresa-tags">
+        <span class="tag">🏙️ Local BCN</span>
+        <span class="tag">🇪🇸 Nacional</span>
+        <span class="tag">🌍 Internacional</span>
+        <span class="tag">🛡️ Seguro Occident</span>
+        <span class="tag">🚛 Flota propia</span>
+      </div>
+    </div>
+
+    <div class="dato-empresa">
+      <span class="d-ico">📱</span>
+      <div>
+        <div class="d-label">Teléfono Móvil</div>
+        <div class="d-valor">603 016 250</div>
+      </div>
+    </div>
+    <div class="dato-empresa">
+      <span class="d-ico">☎️</span>
+      <div>
+        <div class="d-label">Teléfono Fijo</div>
+        <div class="d-valor">936 607 624</div>
+      </div>
+    </div>
+    <div class="dato-empresa">
+      <span class="d-ico">📍</span>
+      <div>
+        <div class="d-label">Dirección</div>
+        <div class="d-valor">Av. Onze de Setembre 289, Tienda 1<br>El Prat de Llobregat, Barcelona</div>
+      </div>
+    </div>
+    <div class="dato-empresa">
+      <span class="d-ico">🛡️</span>
+      <div>
+        <div class="d-label">Seguro de transporte</div>
+        <div class="d-valor">Mercancías Occident — incluido en todos los servicios</div>
+      </div>
+    </div>
+    <div class="dato-empresa">
+      <span class="d-ico">💳</span>
+      <div>
+        <div class="d-label">Forma de pago</div>
+        <div class="d-valor">Pago al finalizar el trabajo · Precio cerrado</div>
+      </div>
+    </div>
+    <div class="dato-empresa">
+      <span class="d-ico">🌍</span>
+      <div>
+        <div class="d-label">Cobertura</div>
+        <div class="d-valor">Barcelona · Cataluña · España · Europa · Internacional</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ════ BOTTOM NAV ════════════════════════════════════════════════════════ -->
+<nav class="bottom-nav">
+  <button class="nav-item active" id="nav-presupuesto" onclick="mostrarTab('presupuesto')">
+    <span class="nav-ico">📝</span>
+    <span class="nav-label">PRESUPUESTO</span>
+  </button>
+  <button class="nav-item" id="nav-lista" onclick="mostrarTab('lista')">
+    <span class="nav-ico">📋</span>
+    <span class="nav-label">MIS DOCS</span>
+  </button>
+  <button class="nav-item" id="nav-empresa" onclick="mostrarTab('empresa')">
+    <span class="nav-ico">🏢</span>
+    <span class="nav-label">EMPRESA</span>
+  </button>
+</nav>
+
+<!-- ════ VISTA DETALLE ═════════════════════════════════════════════════════ -->
+<div class="view-slide" id="detalle-view">
+  <div class="slide-header">
+    <button class="btn-back" onclick="cerrarDetalle()">←</button>
+    <h2 id="detalle-titulo">Presupuesto</h2>
+    <button class="btn-nuevo" onclick="compartirDetalle()" style="font-size:12px;padding:6px 10px;">📤</button>
+  </div>
+  <div class="slide-body" id="detalle-body"></div>
+</div>
+
+<!-- ════ TOAST ════════════════════════════════════════════════════════════ -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── ESTADO ──────────────────────────────────────────────────────────────────
+let presupuestos = JSON.parse(localStorage.getItem('dpt_presupuestos') || '[]');
+let detalleActual = null;
+
+function getFormData() {
+  return {
+    id: Date.now(),
+    fecha_creacion: new Date().toLocaleDateString('es-ES'),
+    cliente_nombre: document.getElementById('cliente_nombre').value,
+    cliente_tel:    document.getElementById('cliente_tel').value,
+    cliente_ciudad: document.getElementById('cliente_ciudad').value,
+    cliente_fecha:  document.getElementById('cliente_fecha').value,
+    origen_dir:     document.getElementById('origen_dir').value,
+    origen_ciudad:  document.getElementById('origen_ciudad').value,
+    origen_pais:    document.getElementById('origen_pais').value,
+    destino_dir:    document.getElementById('destino_dir').value,
+    destino_ciudad: document.getElementById('destino_ciudad').value,
+    destino_pais:   document.getElementById('destino_pais').value,
+    svc_tipo:       document.getElementById('svc_tipo').value,
+    svc_camion:     document.getElementById('svc_camion').value,
+    svc_personal:   document.getElementById('svc_personal').value,
+    svc_embalaje:   document.getElementById('svc_embalaje').value,
+    svc_obs:        document.getElementById('svc_obs').value,
+    precio:         document.getElementById('precio').value,
+  };
+}
+
+function setFormData(d) {
+  document.getElementById('cliente_nombre').value = d.cliente_nombre || '';
+  document.getElementById('cliente_tel').value    = d.cliente_tel    || '';
+  document.getElementById('cliente_ciudad').value = d.cliente_ciudad || '';
+  document.getElementById('cliente_fecha').value  = d.cliente_fecha  || '';
+  document.getElementById('origen_dir').value     = d.origen_dir     || '';
+  document.getElementById('origen_ciudad').value  = d.origen_ciudad  || '';
+  document.getElementById('origen_pais').value    = d.origen_pais    || 'España';
+  document.getElementById('destino_dir').value    = d.destino_dir    || '';
+  document.getElementById('destino_ciudad').value = d.destino_ciudad || '';
+  document.getElementById('destino_pais').value   = d.destino_pais   || 'España';
+  document.getElementById('svc_tipo').value       = d.svc_tipo       || '';
+  document.getElementById('svc_camion').value     = d.svc_camion     || '';
+  document.getElementById('svc_personal').value   = d.svc_personal   || '';
+  document.getElementById('svc_embalaje').value   = d.svc_embalaje   || '';
+  document.getElementById('svc_obs').value        = d.svc_obs        || '';
+  document.getElementById('precio').value         = d.precio         || '0';
+}
+
+// ── TABS ────────────────────────────────────────────────────────────────────
+function mostrarTab(tab) {
+  ['presupuesto','lista','empresa'].forEach(t => {
+    document.getElementById('tab-'+t).style.display = t === tab ? 'block' : 'none';
+    document.getElementById('nav-'+t)?.classList.toggle('active', t === tab);
+  });
+  document.querySelectorAll('.tab').forEach((el,i) => {
+    el.classList.toggle('active', ['presupuesto','lista','empresa'][i] === tab);
+  });
+  if (tab === 'lista') renderLista();
+}
+
+// ── GUARDAR ─────────────────────────────────────────────────────────────────
+function guardarPresupuesto() {
+  const d = getFormData();
+  if (!d.cliente_nombre.trim()) { toast('⚠️ Escribe el nombre del cliente'); return; }
+  presupuestos.unshift(d);
+  localStorage.setItem('dpt_presupuestos', JSON.stringify(presupuestos));
+  toast('✅ Presupuesto guardado');
+  setTimeout(() => mostrarTab('lista'), 800);
+}
+
+// ── NUEVO ────────────────────────────────────────────────────────────────────
+function nuevoPresupuesto() {
+  setFormData({
+    cliente_nombre:'', cliente_tel:'', cliente_ciudad:'Barcelona',
+    cliente_fecha:'', origen_dir:'', origen_ciudad:'Barcelona',
+    origen_pais:'España', destino_dir:'', destino_ciudad:'', destino_pais:'España',
+    svc_tipo:'Mudanza de piso completo', svc_camion:'Camión 25 m³',
+    svc_personal:'3 personas (carga y descarga)', svc_embalaje:'Básico con mantas y papel film',
+    svc_obs:'', precio:'0'
+  });
+  mostrarTab('presupuesto');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ── LISTA ────────────────────────────────────────────────────────────────────
+function renderLista() {
+  const c = document.getElementById('lista-container');
+  if (presupuestos.length === 0) {
+    c.innerHTML = `<div class="empty-state"><div class="empty-ico">📋</div><p>Aún no hay presupuestos guardados.<br>Crea uno nuevo y pulsa <strong>GUARDAR</strong>.</p></div>`;
+    return;
+  }
+  c.innerHTML = presupuestos.map((p,i) => `
+    <div class="pres-item" onclick="abrirDetalle(${i})" style="animation-delay:${i*0.05}s">
+      <div class="pres-avatar">${(p.cliente_nombre||'?')[0].toUpperCase()}</div>
+      <div class="pres-info">
+        <div class="pres-nombre">${p.cliente_nombre}</div>
+        <div class="pres-ruta">📍 ${p.origen_ciudad} → 🏁 ${p.destino_ciudad}</div>
+        <div class="pres-fecha">📅 ${p.cliente_fecha || p.fecha_creacion}</div>
+      </div>
+      <div>
+        <div class="pres-precio">${parseFloat(p.precio||0).toLocaleString('es-ES')} €</div>
+        <div style="width:8px;height:8px;border-radius:50%;background:var(--verde);margin:6px auto 0;"></div>
+      </div>
+    </div>`).join('');
+}
+
+// ── DETALLE ──────────────────────────────────────────────────────────────────
+function abrirDetalle(idx) {
+  const p = presupuestos[idx];
+  detalleActual = p;
+  document.getElementById('detalle-titulo').textContent = p.cliente_nombre;
+  document.getElementById('detalle-body').innerHTML = htmlPresupuesto(p);
+  const v = document.getElementById('detalle-view');
+  v.style.display = 'block';
+  requestAnimationFrame(() => v.classList.add('open'));
+}
+
+function cerrarDetalle() {
+  const v = document.getElementById('detalle-view');
+  v.classList.remove('open');
+  setTimeout(() => { v.style.display='none'; }, 300);
+}
+
+function htmlPresupuesto(p) {
+  return `
+  <div class="card" style="border-radius:0 0 var(--radio) var(--radio)">
+    <div class="print-header">
+      <div class="ph-empresa">DANTE POZO TORRE — TRANSPORTES Y MUDANZAS</div>
+      <div class="ph-sub">Barcelona · Nacional · Internacional · Seguro Occident</div>
+      <div class="print-numero">
+        <div><div class="pn-label">PRESUPUESTO</div><div class="pn-val">#${p.id}</div></div>
+        <div style="text-align:right"><div class="pn-label">FECHA EMISIÓN</div><div class="pn-val">${p.fecha_creacion}</div></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="field"><div class="field-label">Cliente</div><div class="field-value">${p.cliente_nombre}</div></div>
+      <div class="field"><div class="field-label">Teléfono</div><div class="field-value">${p.cliente_tel}</div></div>
+      <div class="field"><div class="field-label">Ciudad</div><div class="field-value">${p.cliente_ciudad}</div></div>
+      <div class="field"><div class="field-label">Fecha del servicio</div><div class="field-value">${p.cliente_fecha}</div></div>
+      <div class="field"><div class="field-label">📍 Origen</div><div class="field-value">${p.origen_dir}, ${p.origen_ciudad} — ${p.origen_pais}</div></div>
+      <div class="field"><div class="field-label">🏁 Destino</div><div class="field-value">${p.destino_dir}, ${p.destino_ciudad} — ${p.destino_pais}</div></div>
+      <div class="field"><div class="field-label">Tipo</div><div class="field-value">${p.svc_tipo}</div></div>
+      <div class="field"><div class="field-label">Camión</div><div class="field-value">${p.svc_camion}</div></div>
+      <div class="field"><div class="field-label">Personal</div><div class="field-value">${p.svc_personal}</div></div>
+      <div class="field"><div class="field-label">Embalaje</div><div class="field-value">${p.svc_embalaje}</div></div>
+      ${p.svc_obs ? `<div class="field"><div class="field-label">Observaciones</div><div class="field-value">${p.svc_obs}</div></div>` : ''}
+    </div>
+  </div>
+  <div class="precio-card" style="margin-top:14px">
+    <div>
+      <div class="precio-label">COSTE TOTAL DEL SERVICIO</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px">Precio cerrado · Pago al finalizar</div>
+    </div>
+    <div class="precio-input-wrap">
+      <div class="precio-total">${parseFloat(p.precio||0).toLocaleString('es-ES')} <span class="precio-euro">€</span></div>
+    </div>
+  </div>
+  <div style="text-align:center;padding:20px 0 0;font-size:12px;color:var(--suave);line-height:1.6">
+    Muchas gracias por la confianza depositada en nuestra empresa.<br>
+    <strong>Dante Pozo Torre — Transportes y Mudanzas</strong><br>
+    📱 603 016 250 · ☎️ 936 607 624
+  </div>`;
+}
+
+// ── COMPARTIR ─────────────────────────────────────────────────────────────────
+function compartirDetalle() {
+  if (!detalleActual) return;
+  const p = detalleActual;
+  const texto = `🚛 PRESUPUESTO MUDANZA — DANTE POZO TORRE\n\n👤 Cliente: ${p.cliente_nombre}\n📅 Fecha: ${p.cliente_fecha}\n📍 Origen: ${p.origen_dir}, ${p.origen_ciudad}\n🏁 Destino: ${p.destino_dir}, ${p.destino_ciudad}\n\n💶 TOTAL: ${parseFloat(p.precio||0).toLocaleString('es-ES')} €\n\n✅ Precio cerrado · Pago al finalizar\n🛡️ Seguro Occident incluido\n\n📱 603 016 250 · ☎️ 936 607 624`;
+  if (navigator.share) {
+    navigator.share({ title: 'Presupuesto Mudanza', text: texto });
+  } else {
+    navigator.clipboard.writeText(texto).then(() => toast('📋 Copiado al portapapeles'));
+  }
+}
+
+function compartir() {
+  const d = getFormData();
+  if (!d.cliente_nombre.trim()) { toast('⚠️ Completa el nombre del cliente'); return; }
+  const texto = `🚛 PRESUPUESTO MUDANZA — DANTE POZO TORRE\n\n👤 Cliente: ${d.cliente_nombre}\n📅 Fecha: ${d.cliente_fecha}\n📍 Origen: ${d.origen_dir}, ${d.origen_ciudad} (${d.origen_pais})\n🏁 Destino: ${d.destino_dir}, ${d.destino_ciudad} (${d.destino_pais})\n\n💶 TOTAL: ${parseFloat(d.precio||0).toLocaleString('es-ES')} €\n\n✅ Precio cerrado · Pago al finalizar\n🛡️ Seguro Occident incluido\n\n📱 603 016 250 · ☎️ 936 607 624`;
+  if (navigator.share) {
+    navigator.share({ title: 'Presupuesto Mudanza', text: texto });
+  } else {
+    navigator.clipboard.writeText(texto).then(() => toast('📋 Copiado al portapapeles'));
+  }
+}
+
+// ── PDF / IMPRIMIR ────────────────────────────────────────────────────────────
+function generarPDF() {
+  const d = getFormData();
+  if (!d.cliente_nombre.trim()) { toast('⚠️ Completa el nombre del cliente'); return; }
+  const win = window.open('', '_blank');
+  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8">
+  <title>Presupuesto ${d.cliente_nombre}</title>
+  <style>
+    body{font-family:Arial,sans-serif;max-width:600px;margin:40px auto;color:#222;font-size:14px;}
+    .logo{background:#1A3A5C;color:#fff;padding:20px;border-radius:8px 8px 0 0;margin-bottom:0;}
+    .logo h1{font-size:20px;margin:0;}
+    .logo p{font-size:11px;opacity:.7;margin-top:4px;}
+    .banner{background:#C8962A;color:#fff;text-align:center;padding:10px;font-weight:bold;font-size:16px;}
+    table{width:100%;border-collapse:collapse;margin-top:16px;}
+    td{padding:8px 12px;border-bottom:1px solid #eee;}
+    td:first-child{font-weight:bold;color:#555;width:40%;font-size:12px;}
+    .precio{background:#1A3A5C;color:#E8B84B;text-align:center;padding:20px;border-radius:8px;font-size:28px;font-weight:bold;margin-top:20px;}
+    .footer{text-align:center;margin-top:20px;font-size:11px;color:#888;line-height:1.6;}
+  </style></head><body>
+  <div class="logo"><h1>DANTE POZO TORRE — TRANSPORTES Y MUDANZAS</h1><p>Barcelona · Nacional · Internacional · Seguro Mercancías Occident</p></div>
+  <div class="banner">PRESUPUESTO DE MUDANZA</div>
+  <table>
+    <tr><td>Cliente</td><td>${d.cliente_nombre}</td></tr>
+    <tr><td>Teléfono</td><td>${d.cliente_tel}</td></tr>
+    <tr><td>Fecha del servicio</td><td>${d.cliente_fecha}</td></tr>
+    <tr><td>📍 Origen</td><td>${d.origen_dir}, ${d.origen_ciudad} (${d.origen_pais})</td></tr>
+    <tr><td>🏁 Destino</td><td>${d.destino_dir}, ${d.destino_ciudad} (${d.destino_pais})</td></tr>
+    <tr><td>Tipo de mudanza</td><td>${d.svc_tipo}</td></tr>
+    <tr><td>Camión</td><td>${d.svc_camion}</td></tr>
+    <tr><td>Personal</td><td>${d.svc_personal}</td></tr>
+    <tr><td>Embalaje</td><td>${d.svc_embalaje}</td></tr>
+    ${d.svc_obs ? `<tr><td>Observaciones</td><td>${d.svc_obs}</td></tr>` : ''}
+    <tr><td>Forma de pago</td><td>Precio cerrado · Pago al finalizar el trabajo</td></tr>
+    <tr><td>Seguro</td><td>Mercancías Occident — incluido</td></tr>
+  </table>
+  <div class="precio">TOTAL: ${parseFloat(d.precio||0).toLocaleString('es-ES')} €</div>
+  <div class="footer">Dante Pozo Torre — Transportes y Mudanzas<br>📱 603 016 250 · ☎️ 936 607 624<br>Av. Onze de Setembre 289, T.1 — El Prat de Llobregat, Barcelona</div>
+  <script>window.onload=()=>window.print();<\/script></body></html>`);
+  win.document.close();
+}
+
+// ── TOAST ─────────────────────────────────────────────────────────────────────
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ── SERVICE WORKER ────────────────────────────────────────────────────────────
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
